@@ -17,7 +17,8 @@ Current milestone: **v0.1 — Foundation**
 | Technology | Purpose | Status |
 |---|---|---|
 | Python 3.14 | Programming language | Configured |
-| FastAPI | REST API framework | Installed |
+| FastAPI | REST API framework | Configured |
+| Uvicorn | ASGI web server | Configured |
 | PostgreSQL | Relational database | Planned |
 | SQLAlchemy | Object-relational mapping | Planned |
 | Alembic | Database migrations | Planned |
@@ -73,13 +74,14 @@ python -m pip install -r requirements.txt
 python --version
 python -m pip check
 python -c "import fastapi; print(fastapi.__version__)"
+python -m uvicorn --version
 ```
 
 Expected results:
 
 - Python 3.14.x
 - No broken requirements.
-- FastAPI version matches `requirements.txt`.
+- FastAPI and Uvicorn versions match `requirements.txt`.
 
 ### 6. Configure PyCharm (Optional)
 
@@ -88,7 +90,41 @@ Select the Python interpreter from the project's virtual environment.
 - macOS / Linux: `.venv/bin/python`
 - Windows: `.venv\Scripts\python.exe`
 
-### 7. Deactivate the Virtual Environment
+### 7. Run the Application
+
+From the repository root, with the virtual environment activated, run:
+
+```bash
+python -m uvicorn backend.app.main:app --reload
+```
+
+The development server listens on `http://127.0.0.1:8000`.
+
+The `--reload` option automatically restarts the server
+when Python source files change.
+
+### 8. Verify the Application
+
+| Resource | URL | Expected Result |
+|---|---|---|
+| Swagger UI | http://127.0.0.1:8000/docs | Interactive API documentation |
+| OpenAPI Schema | http://127.0.0.1:8000/openapi.json | HTTP 200 with the OpenAPI schema in JSON format |
+
+At this stage, the application has no custom API endpoints.
+The OpenAPI `paths` object is empty, and the root path (`/`)
+returns HTTP 404.
+
+### 9. Stop the Application
+
+Press `Ctrl + C` in the terminal running Uvicorn.
+
+Wait for the following message:
+
+```text
+Application shutdown complete.
+```
+
+### 10. Deactivate the Virtual Environment
 
 ```bash
 deactivate
