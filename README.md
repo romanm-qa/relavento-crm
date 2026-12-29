@@ -107,12 +107,30 @@ when Python source files change.
 
 | Resource | URL | Expected Result |
 |---|---|---|
-| Swagger UI | http://127.0.0.1:8000/docs | Interactive API documentation |
-| OpenAPI Schema | http://127.0.0.1:8000/openapi.json | HTTP 200 with the OpenAPI schema in JSON format |
+| Swagger UI | http://127.0.0.1:8000/docs | Interactive documentation for `GET /health` |
+| OpenAPI Schema | http://127.0.0.1:8000/openapi.json | HTTP 200 with the OpenAPI schema describing `GET /health` and its 200 response |
+| Health Check | http://127.0.0.1:8000/health | HTTP 200 with `{"status":"ok"}` |
 
-At this stage, the application has no custom API endpoints.
-The OpenAPI `paths` object is empty, and the root path (`/`)
-returns HTTP 404.
+#### Health Check
+
+`GET /health` verifies that the application can respond to HTTP requests.
+It requires no authentication, request body, or parameters.
+It does not check database connectivity or external services.
+
+With the server running, open the health check URL in a browser
+or run this command in a second terminal.
+
+```bash
+curl -i http://127.0.0.1:8000/health
+```
+
+Expect `200 OK`, a `Content-Type` of `application/json`, and the following body.
+
+```json
+{"status":"ok"}
+```
+
+The root path (`/`) returns HTTP 404 because no route is registered for it.
 
 ### 9. Stop the Application
 
